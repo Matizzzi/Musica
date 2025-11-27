@@ -1,0 +1,324 @@
+@import '../../styles/variables.css';
+
+.navbar {
+  background: var(--card);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.navbarContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: var(--spacing-lg);
+}
+
+.logoSection {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo3d {
+  position: relative;
+  perspective: 100px;
+  transform-style: preserve-3d;
+}
+
+.logoText {
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  position: relative;
+  z-index: 2;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+}
+
+.logoReflection {
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background: linear-gradient(to bottom, transparent, rgba(108, 99, 255, 0.15));
+  border-radius: 50%;
+  transform: rotateX(80deg) scale(0.9);
+  filter: blur(2px);
+  z-index: 1;
+}
+
+.navMenu {
+  display: flex;
+  gap: var(--spacing-sm);
+  position: relative;
+  flex: 1;
+  justify-content: center;
+}
+
+.navLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.linkContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  position: relative;
+  z-index: 2;
+}
+
+.linkIcon {
+  font-size: 1.2rem;
+  transition: var(--transition);
+}
+
+.linkHoverEffect {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background: linear-gradient(to top, var(--brand-light), var(--brand));
+  border-radius: 12px 12px 0 0;
+  transition: var(--transition);
+  z-index: 1;
+}
+
+.navLink:hover, 
+.navLink.active {
+  color: var(--brand-dark);
+  transform: translateY(-2px);
+}
+
+.navLink:hover .linkHoverEffect,
+.navLink.active .linkHoverEffect {
+  height: 3px;
+}
+
+.navLink:hover .linkIcon,
+.navLink.active .linkIcon {
+  transform: scale(1.1);
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-shrink: 0;
+}
+
+.searchContainer {
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.searchContainer:focus-within {
+  box-shadow: 0 0 0 2px var(--brand-light);
+}
+
+.searchInput {
+  border: none;
+  background: transparent;
+  padding: 0.6rem 1rem;
+  width: 0;
+  transition: var(--transition);
+  opacity: 0;
+  color: var(--text-primary);
+}
+
+.searchContainer:hover .searchInput,
+.searchContainer:focus-within .searchInput {
+  width: 180px;
+  opacity: 1;
+}
+
+.searchBtn {
+  background: transparent;
+  border: none;
+  padding: 0.6rem;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  transition: var(--transition);
+}
+
+.searchContainer:hover .searchBtn,
+.searchContainer:focus-within .searchBtn {
+  color: var(--brand);
+}
+
+.loginBtn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  box-shadow: var(--shadow-md);
+}
+
+.btnHoverEffect {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: var(--transition);
+}
+
+.loginBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.loginBtn:hover .btnHoverEffect {
+  left: 100%;
+}
+
+.mobileMenuToggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 10;
+}
+
+.mobileMenuToggle span {
+  width: 100%;
+  height: 2px;
+  background: var(--brand);
+  border-radius: 2px;
+  transition: var(--transition);
+  transform-origin: center;
+}
+
+.mobileMenuToggle span:nth-child(2) {
+  margin: 6px 0;
+}
+
+.mobileMenuToggle.active span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.mobileMenuToggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobileMenuToggle.active span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .navMenu {
+    gap: 0.3rem;
+  }
+  
+  .navLink {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.75rem 1rem;
+  }
+  
+  .mobileMenuToggle {
+    display: flex;
+  }
+  
+  .navMenu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--card);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    transform: translateX(-100%);
+    transition: var(--transition);
+    z-index: 5;
+  }
+  
+  .navMenu.active {
+    transform: translateX(0);
+  }
+  
+  .navLink {
+    width: 200px;
+    padding: 1rem;
+  }
+  
+  .searchContainer:hover .searchInput,
+  .searchContainer:focus-within .searchInput {
+    width: 140px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logoText {
+    font-size: 1.5rem;
+  }
+  
+  .navActions {
+    gap: 0.5rem;
+  }
+  
+  .loginBtn span {
+    display: none;
+  }
+  
+  .loginBtn {
+    padding: 0.6rem;
+  }
+  
+  .loginBtn::after {
+    content: "👤";
+  }
+}

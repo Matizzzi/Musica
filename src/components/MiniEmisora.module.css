@@ -1,0 +1,378 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: white;
+}
+
+.headerCard {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.modeSelector {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.modeButton {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 15px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+.modeButton.active {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.modeButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.radioContainer {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.radioDisplay {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.radioVisualization {
+  margin-bottom: 20px;
+}
+
+.radioDial {
+  position: relative;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.dialNumbers {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.dialNeedle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 30px;
+  background: #ff4444;
+  z-index: 2;
+  transition: left 0.3s ease;
+}
+
+/* CORRECCIÓN DEL PROBLEMA DE LA FRECUENCIA */
+.dialNeedle {
+  position: absolute;
+  top: 50%;
+  /* Cálculo correcto para posicionar la aguja según la frecuencia */
+  left: calc(((var(--current-frequency, 98.7) - 88) / (108 - 88)) * 100%);
+  transform: translateX(-50%);
+  width: 2px;
+  height: 30px;
+  background: #ff4444;
+  z-index: 2;
+  transition: left 0.3s ease;
+}
+
+.frequencyDisplay {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 10px;
+  color: #fff;
+}
+
+.volumeMeter {
+  text-align: center;
+}
+
+.meterBars {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-bottom: 5px;
+  height: 20px;
+  align-items: end;
+}
+
+.meterBar {
+  width: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px 2px 0 0;
+  transition: all 0.3s ease;
+}
+
+.meterBar.active {
+  background: #4CAF50;
+}
+
+.volumeLabel {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.radioControls {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.frequencyControl,
+.volumeControl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.frequencySlider,
+.volumeSlider {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.frequencySlider::-webkit-slider-thumb,
+.volumeSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  border: 2px solid #667eea;
+}
+
+.frequencyValue {
+  text-align: center;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.playButton {
+  background: linear-gradient(45deg, #FF416C, #FF4B2B);
+  border: none;
+  border-radius: 25px;
+  padding: 15px 30px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.playButton.playing {
+  background: linear-gradient(45deg, #667eea, #764ba2);
+}
+
+.playButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.radioInfo {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.infoCard h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.infoCard p {
+  margin-bottom: 15px;
+  opacity: 0.8;
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.statValue {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.statLabel {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-left: auto;
+}
+
+.localUsers h4 {
+  margin-bottom: 10px;
+}
+
+.userList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.userItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.userAvatar {
+  width: 30px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.userInfo {
+  flex: 1;
+}
+
+.userName {
+  font-weight: bold;
+  display: block;
+}
+
+.userDistance {
+  font-size: 11px;
+  opacity: 0.7;
+  display: block;
+}
+
+.userSignal {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.nowPlaying {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nowPlayingCard h4 {
+  margin-bottom: 15px;
+}
+
+.trackInfo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.trackImage {
+  position: relative;
+}
+
+.vinyl {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(45deg, #333, #000);
+  border-radius: 50%;
+  position: relative;
+  animation: spin 4s linear infinite;
+  border: 2px solid #555;
+}
+
+.vinylCenter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 15px;
+  height: 15px;
+  background: #fff;
+  border-radius: 50%;
+  border: 2px solid #ff4444;
+}
+
+.trackDetails {
+  flex: 1;
+}
+
+.trackTitle {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.trackArtist {
+  opacity: 0.8;
+  margin-bottom: 5px;
+}
+
+.trackTime {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.buttonIcon {
+  font-size: 14px;
+}
